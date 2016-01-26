@@ -1,0 +1,63 @@
+# getssl config
+
+All the variables can be set at both the "account" level and the "domain" level. Anything set at the domain level will overwrite account level settings. In this way the top level is essentially your defaults, which you can modify for any particular domain. 
+
+### CA="https://acme-staging.api.letsencrypt.org"
+The "certification authority" where you are getting the certificates from.  The above (staging) server is the default, and is good for testing as there are no real rate limits, so you are not likely to get blocked whilst testing.   Change to a valid server ( CA=\"https://acme-v01.api.letsencrypt.org\" ) to obtain a fully signed certificate one you have tested.  I personally leave the default as the staging, so any new domain I want to get certificates for is initially provided only a test cert ( from Happy Hacker) until I know I have all the variables correct, then change to the valid server. 
+
+### AGREEMENT="https://letsencrypt.org/documents/LE-SA-v1.0.1-July-27-2015.pdf"
+The agreement that has to be signed with the CA
+ 
+### ACCOUNT_KEY_LENGTH=4096
+Account key length.  4096 is the default, and max currently supported by LetsEncrypt.
+
+### ACCOUNT_EMAIL="me@example.com"
+Account email, if you need to be contacted by the CA ( for example as a reminder of certificate expiry ) 
+
+### WORKING_DIR=~/.getssl
+The default 'working directory' for getssl.   all certificates etc are stored in folders below this directory. 
+
+### DOMAIN_KEY_LENGTH=4096
+Domain key length.  4096 is the default, and max currently supported by LetsEncrypt.
+
+### SSLCONF=/etc/ssl/openssl.cnf
+used by openssl when generating keys etc.   The default should generally be fine. 
+
+###RELOAD_CMD=""
+The command required to reload or restart services once a certificate has been issued and copied to the correct location.   Typically this would be something like "service apache2 reload" but could also include a remote server such as "ssh:server5:service apache2 reload"  which will connect to server5 via SSH and issue the reload command. 
+
+###RENEW_ALLOW="30"
+The number of days left on a certificate before the script will allow you to renew. Keeping this at something likes 30 days helps prevent you asking for certificates repeatedly ( due to an error somewhere) and hitting rate limits.   30 days also gives plenty of time to still renew if there are any issues.
+
+###SANS=""
+Subject Alternative Name:  The default is blank, but can be any list of alternate domains you want on the same certificate e.g. SANS="www.example.com, sub.example.com, www.sub.example.com"
+You should not include the primary domain in the SANS list ( you would typically just have www.domain.com in the SANS list).
+
+###ACL=
+The ACME Challenge Location for the domain and each SAN. These are included in quotes, so for a main domain and a single SAN it would look like;
+
+ACL=('/var/www/example.com/web/.well-known/acme-challenge' 
+     'ssh:server5:/var/www/example.com/web/.well-known/acme-challenge')
+
+You can use "ssh:servername:" at the start of any remote server location that you have ssh access to. 
+
+### Domain Certificate Locations
+Whilst all the certificates will be stored in a folder ( of the main domain name) within the working directory, copies will be placed in the location that they are required by apache / nginx etc. these can be listed as local or remote (ssh:servername:) locations
+
+DOMAIN_CERT_LOCATION="ssh:server5:/etc/ssl/domain.key"
+
+DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key"
+
+CA_CERT_LOCATION="/etc/ssl/chain.crt"
+
+DOMAIN_PEM_LOCATION=""  (This is a single file with all three certificates in it)
+
+
+###VALIDATE_VIA_DNS=""
+The default is to use HTTP / HTTPS to challenge / validate ownership. setting this variable to true will use DNS 
+
+###DNS_ADD_COMMAND=""
+The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
+
+###DNS_DEL_COMMAND=""
+The script of command used to remove a DNS challenge ( it will be passed the domain name as a single argument) 
