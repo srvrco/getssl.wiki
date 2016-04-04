@@ -6,7 +6,7 @@ DNS_ADD_COMMAND="/home/me/scripts/dns_add_acme_challenge"
 DNS_DEL_COMMAND="/home/me/scripts/dns_del_acme_challenge"
 ```
 
-the script for "dns_add_acme_challenge" using cloudflare (you can use cloudflare as free DNS, and it has a good API) is;
+An example script for "dns_add_acme_challenge" using cloudflare (you can use cloudflare as free DNS, and it has a good API) is;
 
 ```
 #!/bin/bash
@@ -35,7 +35,7 @@ response=$(curl --silent -X POST "https://api.cloudflare.com/client/v4/zones/${d
   --data "{\"type\":\"TXT\",\"name\":\"${txtname}\",\"content\":\"$token\",\"ttl\":300}")
 ```
 
-and the script for clearing up the dns challenge afterwards  - dns_del_acme_challenge - is 
+and an example script for clearing up the dns challenge afterwards on cloudflare - dns_del_acme_challenge - is;
 
 ```
 #!/bin/bash
