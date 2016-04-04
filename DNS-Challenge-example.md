@@ -1,6 +1,15 @@
 As an example of using the DNS challenge, in the getssl config file for the domain I have 
 
 ```
+# The staging server is best for testing
+CA="https://acme-staging.api.letsencrypt.org"
+# This server issues full certificates, however has rate limits
+#CA="https://acme-v01.api.letsencrypt.org"
+
+# additional domains - this could be multiple domains / subdomains in a comma separated list
+SANS=www.example.com
+
+#Use the following 3 variables if you want to validate via DNS
 VALIDATE_VIA_DNS="true"
 DNS_ADD_COMMAND="/home/me/scripts/dns_add_acme_challenge"
 DNS_DEL_COMMAND="/home/me/scripts/dns_del_acme_challenge"
