@@ -80,3 +80,6 @@ for id in "${ids[@]}"; do
   -H "X-Auth-Email: ${email}" -H "X-Auth-Key: ${key}" -H "Content-Type: application/json")
 done
 ```
+
+
+There is a script ( written in python - [lexicon](https://github.com/AnalogJ/lexicon) ) which provides a generic way to add DNS records to DNS providers who have API's. There are 10 providers supported right now, and more planned.
