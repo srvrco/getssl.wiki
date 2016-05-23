@@ -61,3 +61,15 @@ The script of command used to remove a DNS challenge ( it will be passed the dom
 
 ###DNS_DEL_COMMAND=""
 The script of command used to remove a DNS challenge ( it will be passed the domain name as a single argument) 
+
+###DNS_WAIT=
+The time period in seconds the systems waits before rechecking the DNS token.   Default=10
+
+###DNS_EXTRA_WAIT=
+The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=0
+
+###PUBLIC_DNS_SERVER=""
+The DNS server to be used, if you want anything other than the computers default DNS server to be used.   If your default DNS server is internal to the network, and you need to force usage of an external DNS server ( such as 8.8.8.8) then it can be specified here. 
+
+###AUTH_DNS_SERVER=""
+The authoritative DNS server for the domain, for use where you want to force it to a specific value rather than for nslookup try to determine the authoritative nameserver for the domain.
