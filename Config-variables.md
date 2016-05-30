@@ -41,8 +41,15 @@ ACL=('/var/www/example.com/web/.well-known/acme-challenge'
 
 You can use "ssh:servername:" at the start of any remote server location that you have ssh access to. 
 
+If a location for a file starts with ftp: or sftp: then the next variables are userid:password:servername:path
+
+sftp requires sshpass and can be used for copying certificates and keys.
+
+
 ### Domain Certificate Locations
 Whilst all the certificates will be stored in a folder ( of the main domain name) within the working directory, copies will be placed in the location that they are required by apache / nginx etc. these can be listed as local or remote (ssh:servername:) locations
+
+If a location for a file starts with sftp: then the next variables are userid:password:servername:path  Note. sftp requires sshpass and can be used for copying certificates and keys.
 
 DOMAIN_CERT_LOCATION="ssh:server5:/etc/ssl/domain.key"
 
