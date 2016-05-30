@@ -4,17 +4,19 @@ get an SSL certificate via LetsEncrypt.  Suitable for automating the process in 
 This was written as an addition to checkssl for servers to automatically renew certificates.  In addition it allows the running of this script in standard bash ( on a desktop computer, or even virtualbox) and add the checks, and certificates to a remote server ( providing you have an ssh key on the remote server with access). Potentially I can include FTP as an option for uploading as well. 
 
 ```
-    getssl ver. 0.2
-    To obtain a letsencrypt SSL cert
+    getssl ver. 0.40
+    Obtain SSL certificates from the letsencrypt.org ACME server
 
-    Usage: getssl [-h|--help] [-d|--debug] [-c] [-w working_dir] domain
+    Usage: getssl [-h|--help] [-d|--debug] [-c|--create] [-f|--force] [-a|--all] [-q|--quiet] [-w working_dir] domain
 
     Options:
-   -h, --help  Display this help message and exit.
-   -d, --debug  outputs debug information
-   -c,          Create default config files
-   -w working_dir  working directory
-     Where 'working_dir' is the Working Directory.
+      -h, --help      Display this help message and exit
+      -d, --debug     Outputs debug information
+      -c, --create    Create default config files
+      -f, --force     Force renewal of cert (overrides expiry checks)
+      -a, --all       Check all certificates
+      -q, --quiet     Quiet mode (only outputs on error)
+      -w working_dir  Working directory
 ```
 
 ## Structure
@@ -66,8 +68,10 @@ SANS=www.testdomain.com
 #Acme Challenge Location.   The first line for the domain, the following ones for each additional domain
 #if these start with ssh: then the next variable is assumed to be the hostname and the rest the location.
 #an ssh key will be needed to provide you with access to the remote server.
-#ACL=('/var/www/testdomain.com/web/.well-known/acme-challenge'
-#     'ssh:server5:/var/www/testdomain.com/web/.well-known/acme-challenge')
+# If these start with ftp: or sftp: then the next variables are userid:password:servername:ACL_location
+#ACL=('/var/www/example.com/web/.well-known/acme-challenge'
+#     'ssh:server5:/var/www/example.com/web/.well-known/acme-challenge'
+#     'ftp:ftpuserid:ftppassword:example.com:/web/.well-known/acme-challenge')
 
 # location for all your certs these can either be on the server ( so full path name) or using ssh as for the ACL
 #DOMAIN_CERT_LOCATION="ssh:server5:/home/domain/public_html/.well-known/acme-challenge/domain.crt"
@@ -76,13 +80,27 @@ SANS=www.testdomain.com
 # the command needed to reload apache / gninx or whatever you use
 #RELOAD_CMD="ssh:server5:service apache2 reload"
 #The time period within which you want to allow renewal of a certificate - this prevents hitting some of the rate limits. 
-#RENEW_ALLOW="30"`
+#RENEW_ALLOW="30"
+
+# Use the following 3 variables if you want to validate via DNS
+#VALIDATE_VIA_DNS="true"
+#DNS_ADD_COMMAND=
+#DNS_DEL_COMMAND=
+# If your DNS-server needs extra time to make sure your DNS changes are readable by the ACME-server (time in seconds)
+#DNS_EXTRA_WAIT=60
+
 ```
 
-if a location for a file starts with ssh:  it is assumed the next part of the file is the hostname, followed by a colon, and then the path. 
-files will be copied using scp, and it assumes that you have a key on the server ( for passwordless access).  You can set the user, port etc for the server in your .ssh/config file
+If a location for a file starts with ssh:  it is assumed the next part of the file is the hostname, followed by a colon, and then the path. 
+files will be copied using scp, and it assumes that you have a key on the server ( for passwordless access).  You can set the user, port etc for the server in your .ssh/config file.
 
 ssh can also be used for the reload command if using on remote servers. 
+
+If a location for a file starts with ftp: or sftp: then the next variables are userid:password:servername:path 
+
+ftp can not be used for copying the private key or certificates as it's not secure ( it can be used for copying tokens though). 
+
+sftp requires sshpass and can be used for copying certificates and keys.
 
 ## Getting started
 
