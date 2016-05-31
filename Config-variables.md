@@ -52,13 +52,21 @@ Whilst all the certificates will be stored in a folder ( of the main domain name
 If a location for a file starts with sftp: then the next variables are userid:password:servername:path  Note. sftp requires sshpass and can be used for copying certificates and keys.
 
 DOMAIN_CERT_LOCATION="ssh:server5:/etc/ssl/domain.key"
+* If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/example.com.crt by default (where example.com is the main domain for this certificate)
 
 DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key"
+* If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/example.com.key by default (where example.com is the main domain for this certificate)
 
 CA_CERT_LOCATION="/etc/ssl/chain.crt"
+* If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/chain.crt by default (where example.com is the main domain for this certificate)
 
-DOMAIN_PEM_LOCATION=""  (This is a single file with all three certificates in it)
+DOMAIN_CHAIN_LOCATION=""
+* This is a single file containing both the domain certificate and the CA certificate
+* If blank, then no file is created / copied
 
+DOMAIN_PEM_LOCATION=""  
+* This is a single file with all three certificates in it
+* If blank, then no file is created / copied
 
 ###VALIDATE_VIA_DNS=""
 The default is to use HTTP / HTTPS to challenge / validate ownership. setting this variable to true will use DNS 
