@@ -39,6 +39,8 @@ The ACME Challenge Location for the domain and each SAN. These are included in q
 ACL=('/var/www/example.com/web/.well-known/acme-challenge' 
      'ssh:server5:/var/www/example.com/web/.well-known/acme-challenge')
 
+These should be of the form "/path/to/your/website/folder/.well-known/acme-challenge"  where "/path/to/your/website/folder/" is the path, on your web server, to the web root for your domain.
+
 You can use "ssh:servername:" at the start of any remote server location that you have ssh access to. 
 
 If a location for a file starts with ftp: or sftp: then the next variables are userid:password:servername:path
