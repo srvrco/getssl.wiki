@@ -14,8 +14,8 @@ Account key length.  4096 is the default, and max currently supported by LetsEnc
 ### ACCOUNT_EMAIL="me@example.com"
 Account email, if you need to be contacted by the CA ( for example as a reminder of certificate expiry ) 
 
-### WORKING_DIR=~/.getssl
-The default 'working directory' for getssl.   all certificates etc are stored in folders below this directory. 
+### DOMAIN_STORAGE=~/.getssl
+The directory below which all domain config and certificates etc are stored.  Each certificate will have a folder based on it's primary domain within this directory. 
 
 ### DOMAIN_KEY_LENGTH=4096
 Domain key length.  4096 is the default, and max currently supported by LetsEncrypt.
