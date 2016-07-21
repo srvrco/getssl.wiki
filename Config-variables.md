@@ -69,6 +69,10 @@ DOMAIN_CHAIN_LOCATION=""
 * This is a single file containing both the domain certificate and the CA certificate
 * If blank, then no file is created / copied
 
+DOMAIN_KEY_CERT_LOCATION=""
+* This is a single file with both the private key and domain certificate
+* If blank, then no file is created / copied
+
 DOMAIN_PEM_LOCATION=""  
 * This is a single file with all three certificates in it
 * If blank, then no file is created / copied
