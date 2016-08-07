@@ -47,6 +47,9 @@ If a location for a file starts with ftp: or sftp: then the next variables are u
 
 sftp requires sshpass and can be used for copying certificates and keys.
 
+##USE_SINGLE_ACL="true"
+If USE_SINGLE_ACL is set to true (the default is false), then only the first ACL is used for all domains
+
 ###CHALLENGE_CHECK_TYPE="http"
 When checking that the token has correctly been deployed at domain.com/.well-known/acme-challenge/$token this
 is done via http by default,   If you have a https server only, define this as https
