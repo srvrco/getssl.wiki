@@ -47,7 +47,7 @@ If a location for a file starts with ftp: or sftp: then the next variables are u
 
 sftp requires sshpass and can be used for copying certificates and keys.
 
-##USE_SINGLE_ACL="true"
+####USE_SINGLE_ACL="true"
 If USE_SINGLE_ACL is set to true (the default is false), then only the first ACL is used for all domains
 
 ###CHALLENGE_CHECK_TYPE="http"
