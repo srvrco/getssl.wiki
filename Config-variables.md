@@ -14,6 +14,9 @@ Account key length.  4096 is the default, and max currently supported by LetsEnc
 ### ACCOUNT_EMAIL="me@example.com"
 Account email, if you need to be contacted by the CA ( for example as a reminder of certificate expiry ) 
 
+### DEACTIVATE_AUTH="false"
+By default, once a domain has been authorised then, for your private account key, ACME remembers this for a period of time so that you don't need to authorise again to obtain a new certificate.  If you wish to remove this authorisation then set to the value to true, and you will need to re-authorise next time you need a certificate for this domain. 
+
 ### DOMAIN_STORAGE=~/.getssl
 The directory below which all domain config and certificates etc are stored.  Each certificate will have a folder based on it's primary domain within this directory. 
 
