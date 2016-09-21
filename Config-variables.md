@@ -23,6 +23,9 @@ The directory below which all domain config and certificates etc are stored.  Ea
 ### DOMAIN_KEY_LENGTH=4096
 Domain key length.  4096 is the default, and max currently supported by LetsEncrypt.
 
+### PRIVATE_KEY_ALG="rsa"
+The algorithm used for the domain key.  currently only "rsa" and "prime256v1" are supported.   The plan is to increase the support of ECDSA keys. 
+
 ### SSLCONF=/etc/ssl/openssl.cnf
 used by openssl when generating keys etc.   The default should generally be fine. 
 
