@@ -55,10 +55,6 @@ sftp requires sshpass and can be used for copying certificates and keys.
 
 ####USE_SINGLE_ACL="true"
 If USE_SINGLE_ACL is set to true (the default is false), then only the first ACL is used for all domains
-
-###CHALLENGE_CHECK_TYPE="http"
-When checking that the token has correctly been deployed at domain.com/.well-known/acme-challenge/$token this
-is done via http by default,   If you have a https server only, define this as https
  
 ### Domain Certificate Locations
 Whilst all the certificates will be stored in a folder ( of the main domain name) within the working directory, copies will be placed in the location that they are required by apache / nginx etc. these can be listed as local or remote (ssh:servername:) locations
