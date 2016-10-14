@@ -101,4 +101,7 @@ The time period to wait, after the internal checks of DNS server have returned t
 The DNS server to be used, if you want anything other than the computers default DNS server to be used.   If your default DNS server is internal to the network, and you need to force usage of an external DNS server ( such as 8.8.8.8) then it can be specified here. 
 
 ###AUTH_DNS_SERVER=""
-The authoritative DNS server for the domain, for use where you want to force it to a specific value rather than for nslookup try to determine the authoritative nameserver for the domain.
+The authoritative DNS server for the domain, for use where you want to force it to a specific value rather than for nslookup try to determine the authoritative nameserver for the domain.  If more than one, specify them as a space limited list.
+
+### CHECK_ALL_AUTH_DNS="false"
+By default the script checks one authoritative DNS server, and assumes that all are in sync.   If you want it to check all the DNS servers ( for the DNS challenge, to check the tokens are correct at every server ) then set the value to "true". 
