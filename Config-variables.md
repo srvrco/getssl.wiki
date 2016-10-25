@@ -105,3 +105,6 @@ The authoritative DNS server for the domain, for use where you want to force it 
 
 ### CHECK_ALL_AUTH_DNS="false"
 By default the script checks one authoritative DNS server, and assumes that all are in sync.   If you want it to check all the DNS servers ( for the DNS challenge, to check the tokens are correct at every server ) then set the value to "true". 
+
+### CHECK_REMOTE_WAIT="0"
+The time in seconds after running the RELOAD_CMD before checking the certs.   Normally the pause, or check that the reload / restart of any services would be included in the RELOAD_CMD statement, this wait period is added as an alternative method. 
