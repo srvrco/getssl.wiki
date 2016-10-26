@@ -24,7 +24,13 @@ The directory below which all domain config and certificates etc are stored.  Ea
 Domain key length.  4096 is the default, and max currently supported by LetsEncrypt.
 
 ### PRIVATE_KEY_ALG="rsa"
-The algorithm used for the domain key.  currently only "rsa" and "prime256v1" are supported.   The plan is to increase the support of ECDSA keys. 
+The algorithm used for the domain key.  "rsa", "prime256v1", "secp384r1"  and "secp521r1" are supported by GetSSL. 
+
+### REUSE_PRIVATE_KEY="true"
+By default private keys are kept, this can make it easier for those using Key pinning security measures.    You can set REUSE_PRIVATE_KEY="false" to renew the key for every certificate if you prefer though. 
+
+### DUAL_RSA_ECDSA="false"
+If DUAL_RSA_ECDSA is set to "true" then two certificates will be obtained.  One using an RSA key, and the other using whatever key is defined by PRIVATE_KEY_ALG. You can then have a web server which uses both an RSA and Elliptic curve certificate. 
 
 ### SSLCONF=/etc/ssl/openssl.cnf
 used by openssl when generating keys etc.   The default should generally be fine. 
