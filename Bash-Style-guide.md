@@ -8,12 +8,12 @@ Keep in mind this is not for general shell scripting, these are rules specifical
 
  * Indent code using 2 spaces.
  * Always double quote variables, including subshells. No naked `$` signs
- * * This rule gets you pretty far. Read http://mywiki.wooledge.org/Quotes for details
+     * This rule gets you pretty far. Read http://mywiki.wooledge.org/Quotes for details
  * Never use deprecated style. Most notably:
- * * Define functions as `myfunc() { ... }`, not `function myfunc { ... }`
- * * Always use `[[` instead of `[` or `test`
- * * Never use backticks, use `$( ... )`
- * * See http://wiki.bash-hackers.org/scripting/obsolete for more
+    * Define functions as `myfunc() { ... }`, not `function myfunc { ... }`
+    * Always use `[[` instead of `[` or `test`
+    * Never use backticks, use `$( ... )`
+    * See http://wiki.bash-hackers.org/scripting/obsolete for more
  * Use `mktemp` for temporary files, always cleanup with a `trap`.
  * Prefer absolute paths (leverage $PWD), always qualify relative paths with `./`.
 
