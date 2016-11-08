@@ -114,3 +114,7 @@ By default the script checks one authoritative DNS server, and assumes that all 
 
 ### CHECK_REMOTE_WAIT="0"
 The time in seconds after running the RELOAD_CMD before checking the certs.   Normally the pause, or check that the reload / restart of any services would be included in the RELOAD_CMD statement, this wait period is added as an alternative method. 
+
+
+###TOKEN_USER_ID=""
+When adding a token to your webroot/.well-known/acme-challenge and your web-server requires that to be a specific user ( different to the user running getssl) then it can be specified here. if you require a specific user and group then just specify them both in the same command, separated by a period ( TOKEN_USER_ID="user.group" )
