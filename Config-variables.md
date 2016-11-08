@@ -36,7 +36,7 @@ If DUAL_RSA_ECDSA is set to "true" then two certificates will be obtained.  One 
 used by openssl when generating keys etc.   The default should generally be fine. 
 
 ###RELOAD_CMD=""
-The command required to reload or restart services once a certificate has been issued and copied to the correct location.   Typically this would be something like "service apache2 reload" but could also include a remote server such as "ssh:server5:service apache2 reload"  which will connect to server5 via SSH and issue the reload command. 
+The command required to reload or restart services once a certificate has been issued and copied to the correct location.   Typically this would be something like "service apache2 reload" but could also include a remote server such as "ssh:server5:service apache2 reload"  which will connect to server5 via SSH and issue the reload command. You can add a user if required "ssh:user@server5:service apache2 reload"
 
 ###RENEW_ALLOW="30"
 The number of days left on a certificate before the script will allow you to renew. Keeping this at something likes 30 days helps prevent you asking for certificates repeatedly ( due to an error somewhere) and hitting rate limits.   30 days also gives plenty of time to still renew if there are any issues.
@@ -53,7 +53,7 @@ ACL=('/var/www/example.com/web/.well-known/acme-challenge'
 
 These should be of the form "/path/to/your/website/folder/.well-known/acme-challenge"  where "/path/to/your/website/folder/" is the path, on your web server, to the web root for your domain.
 
-You can use "ssh:servername:" at the start of any remote server location that you have ssh access to. 
+You can use "ssh:servername:" or "ssh:user@servername:" at the start of any remote server location that you have ssh access to. 
 
 If a location for a file starts with ftp: or sftp: then the next variables are userid:password:servername:path
 
