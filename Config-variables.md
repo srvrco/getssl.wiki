@@ -118,3 +118,6 @@ The time in seconds after running the RELOAD_CMD before checking the certs.   No
 
 ###TOKEN_USER_ID=""
 When adding a token to your webroot/.well-known/acme-challenge and your web-server requires that to be a specific user ( different to the user running getssl) then it can be specified here. if you require a specific user and group then just specify them both in the same command, separated by a period ( TOKEN_USER_ID="user.group" )
+
+###SKIP_HTTP_TOKEN_CHECK="false"
+If set to "true" then the script will not check that the url "http://yourdomain.com/.well-known/acme-challenge/token" can be reached after uploading the token.  If there was an issue with the webroot path then validation will fail.  This was added as a feature request for when a VM couldn't check it's own server). 
