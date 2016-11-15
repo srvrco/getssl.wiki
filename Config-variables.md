@@ -43,7 +43,18 @@ The number of days left on a certificate before the script will allow you to ren
 
 ###SANS=""
 Subject Alternative Name:  The default is blank, but can be any list of alternate domains you want on the same certificate e.g. SANS="www.example.com, sub.example.com, www.sub.example.com"
-You should not include the primary domain in the SANS list ( you would typically just have www.domain.com in the SANS list).
+You should not include the primary domain in the SANS list ( you would typically just have www.domain.com in the SANS list).  If you have a long list, you can place over multiple lines with either 
+```
+SANS="domain1.com,\
+domain2.com,\
+domain3.com"
+```
+or 
+```
+SANS="domain1.com,"
+SANS+="domain2.com,"
+SANS+="domain3.com" 
+```
 
 ###ACL=
 The ACME Challenge Location for the domain and each SAN. These are included in quotes, so for a main domain and a single SAN it would look like;
