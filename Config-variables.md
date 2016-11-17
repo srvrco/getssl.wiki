@@ -132,3 +132,6 @@ When adding a token to your webroot/.well-known/acme-challenge and your web-serv
 
 ###SKIP_HTTP_TOKEN_CHECK="false"
 If set to "true" then the script will not check that the url "http://yourdomain.com/.well-known/acme-challenge/token" can be reached after uploading the token.  If there was an issue with the webroot path then validation will fail.  This was added as a feature request for when a VM couldn't check it's own server). 
+
+###PREVENT_NON_INTERACTIVE_RENEWAL="false"
+If you have a certificate that should only be renewed interactively, then set PREVENT_NON_INTERACTIVE_RENEWAL="true".  I.e. you have a domain which you don't want to leave the server keys active, or isn't always online, or requires some manual intervention.   This enables the certificate to only be checked when run via cron ( say with the -a option ) but can then be run interactively with the same -a option and it will be renewed. 
