@@ -1,4 +1,10 @@
-Whilst the getssl script can obtain a certificate for multiple domains, which can be spread over multiple servers, by default it only uploads the certificates to the one location you specify. 
+You can upload the cert to multiple servers by separating locations with a semi-colon for example
+
+> DOMAIN_PEM_LOCATION="ssh:server1:/etc/ssl/domain.pem;ssh:server2:/etc/ssl/domain.pem;ssh:server3:/etc/ssl/domain.pem"
+
+would upload the certificate, via ssh, to server1, server2 and server3.   
+
+Whilst the getssl script can uploads the certificates to multiple location you specify, it only checks the server is installed correctly one server. 
 
 To overcome this, simply create a bash script which does the following; 
 
