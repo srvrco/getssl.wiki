@@ -40,7 +40,7 @@ The authoritative DNS server for the domain, for use where you want to force it 
 The "certification authority" where you are getting the certificates from.  The above (staging) server is the default, and is good for testing as there are no real rate limits, so you are not likely to get blocked whilst testing.   Change to a valid server ( CA=\"https://acme-v01.api.letsencrypt.org\" ) to obtain a fully signed certificate one you have tested.  I personally leave the default as the staging, so any new domain I want to get certificates for is initially provided only a test cert ( from Happy Hacker) until I know I have all the variables correct, then change to the valid server. 
 
 ### CA_CERT_LOCATION="/etc/ssl/chain.crt"
-* If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/chain.crt by default (where example.com is the main domain for this certificate)
+If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/chain.crt by default (where example.com is the main domain for this certificate)
 
 ### CHECK_ALL_AUTH_DNS="false"
 By default the script checks one authoritative DNS server, and assumes that all are in sync.   If you want it to check all the DNS servers ( for the DNS challenge, to check the tokens are correct at every server ) then set the value to "true". 
@@ -77,23 +77,25 @@ Whilst all the certificates will be stored in a folder ( of the main domain name
 
 If a location for a file starts with sftp: then the next variables are userid:password:servername:path  Note. sftp requires sshpass and can be used for copying certificates and keys.
 
-If you wish to copy to more than one location, separate the locations with a semi-colon
+If you wish to copy to more than one location, separate the locations with a semi-colon.
 
-DOMAIN_CERT_LOCATION="ssh:server5:/etc/ssl/domain.key"
+See also CA_CERT_LOCATION
+
+#### DOMAIN_CERT_LOCATION="ssh:server5:/etc/ssl/domain.key"
 * If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/example.com.crt by default (where example.com is the main domain for this certificate)
 
-DOMAIN_CHAIN_LOCATION=""
+#### DOMAIN_CHAIN_LOCATION=""
 * This is a single file containing both the domain certificate and the CA certificate
 * If blank, then no file is created / copied
 
-DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key"
+#### DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key"
 * If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/example.com.key by default (where example.com is the main domain for this certificate)
 
-DOMAIN_KEY_CERT_LOCATION=""
+#### DOMAIN_KEY_CERT_LOCATION=""
 * This is a single file with both the private key and domain certificate
 * If blank, then no file is created / copied
 
-DOMAIN_PEM_LOCATION=""  
+#### DOMAIN_PEM_LOCATION=""  
 * This is a single file with all three certificates in it
 * If blank, then no file is created / copied
 
@@ -180,12 +182,12 @@ If set to "true" then the script will not check that the url "http://yourdomain.
 ### SSLCONF=/etc/ssl/openssl.cnf
 used by openssl when generating keys etc.   The default should generally be fine. 
 
-###TOKEN_USER_ID=""
+### TOKEN_USER_ID=""
 When adding a token to your webroot/.well-known/acme-challenge and your web-server requires that to be a specific user ( different to the user running getssl) then it can be specified here. if you require a specific user and group then just specify them both in the same command, separated by a period ( TOKEN_USER_ID="user.group" )
 
-####USE_SINGLE_ACL="true"
+### USE_SINGLE_ACL="true"
 If USE_SINGLE_ACL is set to true (the default is false), then only the first ACL is used for all domains
 
-###VALIDATE_VIA_DNS=""
+### VALIDATE_VIA_DNS=""
 The default is to use HTTP / HTTPS to challenge / validate ownership. setting this variable to true will use DNS 
 
