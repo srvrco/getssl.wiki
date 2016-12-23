@@ -64,7 +64,7 @@ Defines the default CA server that is used for revoking certificates, if you don
 The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
 ###DNS_DEL_COMMAND=""
-The script of command used to remove a DNS challenge ( it will be passed the domain name as a single argument) 
+The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
 ###DNS_EXTRA_WAIT=
 The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=0
