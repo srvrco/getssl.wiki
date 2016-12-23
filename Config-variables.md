@@ -39,7 +39,7 @@ The authoritative DNS server for the domain, for use where you want to force it 
 ### CA="https://acme-staging.api.letsencrypt.org"
 The "certification authority" where you are getting the certificates from.  The above (staging) server is the default, and is good for testing as there are no real rate limits, so you are not likely to get blocked whilst testing.   Change to a valid server ( CA=\"https://acme-v01.api.letsencrypt.org\" ) to obtain a fully signed certificate one you have tested.  I personally leave the default as the staging, so any new domain I want to get certificates for is initially provided only a test cert ( from Happy Hacker) until I know I have all the variables correct, then change to the valid server. 
 
-CA_CERT_LOCATION="/etc/ssl/chain.crt"
+### CA_CERT_LOCATION="/etc/ssl/chain.crt"
 * If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/chain.crt by default (where example.com is the main domain for this certificate)
 
 ### CHECK_ALL_AUTH_DNS="false"
