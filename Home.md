@@ -240,3 +240,6 @@ If you have any issues, please log them at https://github.com/srvrco/getssl/issu
 There are additional help pages on the [wiki](https://github.com/srvrco/getssl/wiki)
 
 If you have any suggestions for improvements then pull requests are welcomed, or raise an issue.
+
+## Donate 
+[![gitcheese.com](https://api.gitcheese.com/v1/projects/9afc8658-16f5-4d35-88a2-fbad84c4aa17/badges)](https://www.gitcheese.com/app/#/projects/9afc8658-16f5-4d35-88a2-fbad84c4aa17/pledges/create)
