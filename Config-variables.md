@@ -66,10 +66,10 @@ The script of command used to remove a DNS challenge ( it will be passed the dom
 ###DNS_DEL_COMMAND=""
 The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
-###DNS_EXTRA_WAIT=
+###DNS_EXTRA_WAIT=0
 The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=0
 
-###DNS_WAIT=
+###DNS_WAIT=10
 The time period in seconds the systems waits before rechecking the DNS token.   Default=10
 
 ### Domain Certificate Locations
@@ -185,9 +185,8 @@ used by openssl when generating keys etc.   The default should generally be fine
 ### TOKEN_USER_ID=""
 When adding a token to your webroot/.well-known/acme-challenge and your web-server requires that to be a specific user ( different to the user running getssl) then it can be specified here. if you require a specific user and group then just specify them both in the same command, separated by a period ( TOKEN_USER_ID="user.group" )
 
-### USE_SINGLE_ACL="true"
+### USE_SINGLE_ACL="false"
 If USE_SINGLE_ACL is set to true (the default is false), then only the first ACL is used for all domains
 
-### VALIDATE_VIA_DNS=""
-The default is to use HTTP / HTTPS to challenge / validate ownership. setting this variable to true will use DNS 
-
+### VALIDATE_VIA_DNS="false"
+The default is to use HTTP / HTTPS to challenge / validate ownership. setting this variable to "true" will use the DNS-01 challenge
