@@ -242,6 +242,6 @@ There are additional help pages on the [wiki](https://github.com/srvrco/getssl/w
 If you have any suggestions for improvements then pull requests are welcomed, or raise an issue.
 
 ## Donate 
-This is free, open source software.    If you find the script useful and would like to donate something to the maintainer of this code, then please do so here; 
+This is free, open source software.    If you find the script useful and would like to donate a little to the maintainer of this code, then please do so here; 
 [![gitcheese.com](https://api.gitcheese.com/v1/projects/9afc8658-16f5-4d35-88a2-fbad84c4aa17/badges)](https://www.gitcheese.com/app/#/projects/9afc8658-16f5-4d35-88a2-fbad84c4aa17/pledges/create)
 
