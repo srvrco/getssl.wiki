@@ -100,7 +100,7 @@ See also CA_CERT_LOCATION
 * If blank, then no file is created / copied
 
 ### DOMAIN_KEY_LENGTH=4096
-Domain key length.  4096 is the default, and max currently supported by LetsEncrypt.  This is only used for RSA keys.
+Domain key length.  4096 is the default, and max currently supported by LetsEncrypt.  This is only used for RSA keys.  By default the existing key is used, so delete any existing key if you change this value ( or set REUSE_PRIVATE_KEY="false" )
 
 ### DOMAIN_STORAGE=~/.getssl
 The directory below which all domain config and certificates etc are stored.  Each certificate will have a folder based on it's primary domain within this directory. 
