@@ -117,6 +117,9 @@ If a period of time is needed between uploading the token, and checking that it 
 ### IGNORE_DIRECTORY_DOMAIN="false"
 If set to true, then the name of the "main domain" which would normally be the directory name, is not used on the certificate.   For example you might want to create folders "group1", "group2" etc for certificates, which can be done using this option. 
 
+###OCSP_MUST_STAPLE="false"
+Setting this to "true" will add the flag to the CSR / certificate to set a flag which instructs the browser that the certificate must be served with a valid OCSP response or the browser should hard fail on the connection
+
 ###PREVENT_NON_INTERACTIVE_RENEWAL="false"
 If you have a certificate that should only be renewed interactively, then set PREVENT_NON_INTERACTIVE_RENEWAL="true".  I.e. you have a domain which you don't want to leave the server keys active, or isn't always online, or requires some manual intervention.   This enables the certificate to only be checked when run via cron ( say with the -a option ) but can then be run interactively with the same -a option and it will be renewed. 
 
