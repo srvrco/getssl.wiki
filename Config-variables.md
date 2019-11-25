@@ -14,7 +14,7 @@ The location of the account key
 ### ACCOUNT_KEY_TYPE="rsa"
 GetSSL also supports prime256v1, secp384r1 and secp521r1 EC keys.
 
-###ACL=
+### ACL=
 The ACME Challenge Location for the domain and each SAN. These are included in quotes, so for a main domain and a single SAN it would look like;
 
 ACL=('/var/www/example.com/web/.well-known/acme-challenge' 
@@ -33,7 +33,7 @@ If the tokens need to be copied to more than one location, then separate each lo
 ### AGREEMENT="https://letsencrypt.org/documents/LE-SA-v1.0.1-July-27-2015.pdf"
 The agreement that has to be signed with the CA.  If not defined, then the current agreement will be used. 
 
-###AUTH_DNS_SERVER=""
+### AUTH_DNS_SERVER=""
 The authoritative DNS server for the domain, for use where you want to force it to a specific value rather than for nslookup try to determine the authoritative nameserver for the domain.  If more than one, specify them as a space limited list.
 
 ### CA="https://acme-staging.api.letsencrypt.org"
@@ -60,16 +60,16 @@ By default, once a domain has been authorised then, for your private account key
 ### DEFAULT_REVOKE_CA="https://acme-v01.api.letsencrypt.org"
 Defines the default CA server that is used for revoking certificates, if you don't specify the CA on the command line. 
 
-###DNS_ADD_COMMAND=""
+### DNS_ADD_COMMAND=""
 The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
-###DNS_DEL_COMMAND=""
+### DNS_DEL_COMMAND=""
 The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
-###DNS_EXTRA_WAIT=0
+### DNS_EXTRA_WAIT=0
 The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=0
 
-###DNS_WAIT=10
+### DNS_WAIT=10
 The time period in seconds the systems waits before rechecking the DNS token.   Default=10
 
 ### Domain Certificate Locations
@@ -117,31 +117,31 @@ If a period of time is needed between uploading the token, and checking that it 
 ### IGNORE_DIRECTORY_DOMAIN="false"
 If set to true, then the name of the "main domain" which would normally be the directory name, is not used on the certificate.   For example you might want to create folders "group1", "group2" etc for certificates, which can be done using this option. 
 
-###OCSP_MUST_STAPLE="false"
+### OCSP_MUST_STAPLE="false"
 Setting this to "true" will add the flag to the CSR / certificate to set a flag which instructs the browser that the certificate must be served with a valid OCSP response or the browser should hard fail on the connection
 
-###PREVENT_NON_INTERACTIVE_RENEWAL="false"
+### PREVENT_NON_INTERACTIVE_RENEWAL="false"
 If you have a certificate that should only be renewed interactively, then set PREVENT_NON_INTERACTIVE_RENEWAL="true".  I.e. you have a domain which you don't want to leave the server keys active, or isn't always online, or requires some manual intervention.   This enables the certificate to only be checked when run via cron ( say with the -a option ) but can then be run interactively with the same -a option and it will be renewed. 
 
 ### PRIVATE_KEY_ALG="rsa"
 The algorithm used for the domain key.  "rsa", "prime256v1", "secp384r1"  and "secp521r1" are supported by GetSSL. 
 
-###PUBLIC_DNS_SERVER=""
+### PUBLIC_DNS_SERVER=""
 The DNS server to be used, if you want anything other than the computers default DNS server to be used.   If your default DNS server is internal to the network, and you need to force usage of an external DNS server ( such as 8.8.8.8) then it can be specified here. 
 
-###RELOAD_CMD=""
+### RELOAD_CMD=""
 The command required to reload or restart services once a certificate has been issued and copied to the correct location.   Typically this would be something like "service apache2 reload" but could also include a remote server such as "ssh:server5:service apache2 reload"  which will connect to server5 via SSH and issue the reload command. You can add a user if required "ssh:user@server5:service apache2 reload"
 
-###REMOTE_EXTRA=""
+### REMOTE_EXTRA=""
 Used when defining your own SERVER_TYPE for CHECK_REMOTE
 
-###RENEW_ALLOW="30"
+### RENEW_ALLOW="30"
 The number of days left on a certificate before the script will allow you to renew. Keeping this at something likes 30 days helps prevent you asking for certificates repeatedly ( due to an error somewhere) and hitting rate limits.   30 days also gives plenty of time to still renew if there are any issues.
 
 ### REUSE_PRIVATE_KEY="true"
 By default private keys are kept, this can make it easier for those using Key pinning security measures.    You can set REUSE_PRIVATE_KEY="false" to renew the key for every certificate if you prefer though. 
 
-###SANS=""
+### SANS=""
 Subject Alternative Name:  The default is blank, but can be any list of alternate domains you want on the same certificate e.g. SANS="www.example.com, sub.example.com, www.sub.example.com"
 You should not include the primary domain in the SANS list ( you would typically just have www.domain.com in the SANS list).  If you have a long list, you can place over multiple lines with either 
 ```
@@ -179,7 +179,7 @@ The server type that GetSSL will check to determine if the certificate is instal
 
 If you define it as a port number, you can also define REMOTE_EXTRA
 
-###SKIP_HTTP_TOKEN_CHECK="false"
+### SKIP_HTTP_TOKEN_CHECK="false"
 If set to "true" then the script will not check that the url "http://yourdomain.com/.well-known/acme-challenge/token" can be reached after uploading the token.  If there was an issue with the webroot path then validation will fail.  This was added as a feature request for when a VM couldn't check it's own server). 
 
 ### SSLCONF=/etc/ssl/openssl.cnf
