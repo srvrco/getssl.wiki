@@ -200,6 +200,10 @@ Files will be securely copied using scp, and it assumes that you have a key on t
 If an ACL starts with ftp: or sftp: it as assumed that the line is in the format "ftp:UserID:Password:servername:/path/to/acme-challenge". sftp requires sshpass.
 Note:  FTP can be used for copying tokens only and can **not** be used for uploading private key or certificates as it's not a secure method of transfer.
 
+You can also user WebDAV over HTTPS as transport mechanism. To do so, start with davs: followed by username,
+password, host, port (explicitly needed even if using default port 443) and path on the server.
+"davs:davsuserid:davspassword:{DOMAIN}:443:/path/to/acme-challenge"
+
 ssh can also be used for the reload command if using on remote servers.
 
 Multiple locations can be defined for a file by separating the locations with a semi-colon.
