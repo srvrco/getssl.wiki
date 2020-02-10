@@ -189,7 +189,7 @@ If set this adds additional options to the `sftp` command used to upload the res
 If set to "true" then the script will not check that the url "http://yourdomain.com/.well-known/acme-challenge/token" can be reached after uploading the token.  If there was an issue with the webroot path then validation will fail.  This was added as a feature request for when a VM couldn't check it's own server). 
 
 ### SSH_OPTS="-p 1234 -i identity_file"
-If set this adds additional options to the `ssh` command used to upload the response to challenges, e.g. to specify a non-standard port or an identify file.
+If set this adds additional options to the `ssh` command used to upload the response to challenges, e.g. to specify a non-standard port or an identify file.  (alternative ports/identify files can be specified in the `~/.ssh/config` file - see #455 for details)
 
 ### SSLCONF=/etc/ssl/openssl.cnf
 used by openssl when generating keys etc.   The default should generally be fine. 
