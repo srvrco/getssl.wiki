@@ -156,6 +156,9 @@ SANS+="domain2.com,"
 SANS+="domain3.com" 
 ```
 
+### SCP_OPTS="-i identity_file"
+If set this adds additional options to the `scp` command used to upload the response to challenges, e.g. to specify an identify file.
+
 ### SERVER_TYPE="https"
 The server type that GetSSL will check to determine if the certificate is installed correctly. These can be;
 
@@ -179,8 +182,14 @@ The server type that GetSSL will check to determine if the certificate is instal
 
 If you define it as a port number, you can also define REMOTE_EXTRA
 
+### SFTP_OPTS="-P 1234"
+If set this adds additional options to the `sftp` command used to upload the response to challenges, e.g. to specify a non-standard port.
+
 ### SKIP_HTTP_TOKEN_CHECK="false"
 If set to "true" then the script will not check that the url "http://yourdomain.com/.well-known/acme-challenge/token" can be reached after uploading the token.  If there was an issue with the webroot path then validation will fail.  This was added as a feature request for when a VM couldn't check it's own server). 
+
+### SSH_OPTS="-p 1234 -i identity_file"
+If set this adds additional options to the `ssh` command used to upload the response to challenges, e.g. to specify a non-standard port or an identify file.
 
 ### SSLCONF=/etc/ssl/openssl.cnf
 used by openssl when generating keys etc.   The default should generally be fine. 
