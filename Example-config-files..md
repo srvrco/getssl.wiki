@@ -47,7 +47,7 @@ DOMAIN_CERT_LOCATION="ssh:root@theserver.com:/etc/ssl/example.com.crt"
 DOMAIN_KEY_LOCATION="ssh:root@theserver.com:/etc/ssl/example.com.key"
 CA_CERT_LOCATION="ssh:root@theserver.com:/etc/ssl/example.com.bundle"
 
-RELOAD_CMD="service apache2 reload"
+RELOAD_CMD="ssh root@theserver.com service apache2 reload"
 ```
 
 ## Config for example.com, www.example.com and another-domain.com on the same server. 
