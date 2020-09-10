@@ -43,9 +43,9 @@ ACL=('ssh:root@theserver.com:/var/www/example.com/web/.well-known/acme-challenge
 
 USE_SINGLE_ACL="true"
 
-DOMAIN_CERT_LOCATION="/etc/ssl/example.com.crt"
-DOMAIN_KEY_LOCATION="/etc/ssl/example.com.key"
-CA_CERT_LOCATION="/etc/ssl/example.com.bundle"
+DOMAIN_CERT_LOCATION="ssh:root@theserver.com:/etc/ssl/example.com.crt"
+DOMAIN_KEY_LOCATION="ssh:root@theserver.com:/etc/ssl/example.com.key"
+CA_CERT_LOCATION="ssh:root@theserver.com:/etc/ssl/example.com.bundle"
 
 RELOAD_CMD="service apache2 reload"
 ```
