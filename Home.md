@@ -222,6 +222,7 @@ CA="https://acme-staging.api.letsencrypt.org"
 SANS="www.example.com"
 
 #Acme Challenge Location.   The first line for the domain, the following ones for each additional domain
+# Multiple locations can be defined for a file by separating the locations with a semi-colon.
 ACL=('/var/www/example.com/web/.well-known/acme-challenge')
 
 USE_SINGLE_ACL="true"
