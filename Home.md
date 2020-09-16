@@ -169,6 +169,7 @@ SANS="www.example.org"
 # If these start with ftp: then the next variables are ftpuserid:ftppassword:servername:ACL_location
 # These should be of the form "/path/to/your/website/folder/.well-known/acme-challenge"
 # where "/path/to/your/website/folder/" is the path, on your web server, to the web root for your domain.
+# Multiple locations can be defined for a file by separating the locations with a semi-colon.
 #ACL=('/var/www/${DOMAIN}/web/.well-known/acme-challenge'
 #     'ssh:server5:/var/www/${DOMAIN}/web/.well-known/acme-challenge'
 #     'ssh:sshuserid@server5:/var/www/${DOMAIN}/web/.well-known/acme-challenge'
