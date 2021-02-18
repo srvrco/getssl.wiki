@@ -56,6 +56,7 @@ Options:
   -k, --keep     "#" Maximum amount of old getssl versions to keep when upgrading
   -U, --nocheck      Do not check if a more recent version is available
   -w working_dir "Working directory"
+  --preferred-chain "chain"   Use an alternate chain for the certificate
 ```
 
 ## Getting started
@@ -108,11 +109,21 @@ I use the following cron
 ```
 23  5 * * * /root/scripts/getssl -u -a -q
 ```
-The cron will automatically update getssl and  renew any certificates, only giving output if there are issues / errors.
+or you might need to specify -w (working dir)
+```
+23  5 * * * /root/scripts/getssl -w /etc/getssl -u -a -q
+```
+or you might need to specify the path
+```
+23  5 * * * export PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin && /root/scripts/getssl -w /etc/getssl -u -a -q
+```
+The cron will automatically update getssl and renew any certificates, only giving output if there are issues / errors.
 
+* Change `/root/scripts/getssl` to where the script is installed on your system, e.g. `/usr/local/sbin`
 * The -u flag updates getssl if there is a more recent version available.
 * The -a flag automatically renews any certificates that are due for renewal.
 * The -q flag is "quiet" so that it only outputs and emails me if there was an error / issue.
+* The -w flag tells getssl which directory to look in for the `getssl.cfg` file
 
 ## Structure
 
