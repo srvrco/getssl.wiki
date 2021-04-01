@@ -11,6 +11,8 @@ There are two ways to demonstrate control of a domain:
 
 *wildcard certificates can only be created using dns-01 verification* 
 
+More details are here: [How It Works - Let's Encrypt](https://letsencrypt.org/how-it-works/)
+
 # Configuration steps 
 
 These only need to be done the first time you create a certificate, not for every renewal
