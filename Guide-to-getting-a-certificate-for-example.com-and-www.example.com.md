@@ -17,7 +17,7 @@ More details are here: [How It Works - Let's Encrypt](https://letsencrypt.org/ho
 
 These only need to be done the first time you create a certificate, not for every renewal
 
-## Create the `getssl.cfg` file
+## 1. Create the `getssl.cfg` file
 
 ```
 getssl -c <domain>
@@ -28,7 +28,7 @@ e.g.
 getssl -c example.com
 ```
 
-## Tell `getssl` what *additional* domains you want in the certificate
+## 2. Tell `getssl` what *additional* domains you want in the certificate
 
 Additional domains are in the `SANS` configuration variable.  If you just want a certificate for example.com, you can leave this blank.
 If you want the certificate to be valid for *example.com* and *www.example.com* then you need to put www.example.com in the `SANS` line in `getssl.cfg`, e.g.
@@ -37,7 +37,7 @@ If you want the certificate to be valid for *example.com* and *www.example.com* 
 SANS="www.example.com"
 ```
 
-## Tell `getssl` how put the Let's Encrypt token in the right place
+## 3. Tell `getssl` how put the Let's Encrypt token in the right place
 
 ### Placing a file on the webserver containing the challenge token (http-01 verification - not wildcard certificates)
 
@@ -94,7 +94,7 @@ _Each script needs a different configuration variable to specify the credentials
 
 Or you can specify `getssl/dns_scripts/dns_add_manual` and the `getssl` script will pause while you manually update the DNS record.  This isn't recommended as the certificates are only valid for 90 days so this will need to be done frequently.
 
-## Tell `getssl` where to put the ssl certificate
+## 4. Tell `getssl` where to put the ssl certificate
 
 The certificate will be created in `.getssl/example.com/example.com.crt` and the private key will be placed in `getssl/example.com/example.com.key`
 
@@ -120,7 +120,7 @@ DOMAIN_CERT_LOCATION="ssh:example.com:/etc/ssl/domain.crt;ssh:www.example.com:/e
 DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key;ssh:www.example.com:/etc/ssl/domain.crt"
 ```
 
-## Optionally tell the web server to load the new certificates
+## 5. Optionally tell the web server to load the new certificates
 
 You can specify the command used to tell the web server to reload the certificates using the `RELOAD_CMD` variable.  This is optional, but recommended.  The exact command depends on which web server you are running and what operating system you are using.
 
@@ -136,7 +136,7 @@ RELOAD_CMD="service apache2 reload"
 RELOAD_CMD="ssh user1@example.com:service nginx reload"
 ```
 
-## Optionally check that the new certificate is being used
+## 6. Optionally check that the new certificate is being used
 
 As a last check, `getssl` can check that the certificate being used by the webserver is the certificate that has just been created by specifying the `SERVER_TYPE` and `CHECK_REMOTE` configuration variables in `getssl.cfg`
 
