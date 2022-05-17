@@ -108,6 +108,16 @@ The directory below which all domain config and certificates etc are stored.  Ea
 ### DUAL_RSA_ECDSA="false"
 If DUAL_RSA_ECDSA is set to "true" then two certificates will be obtained.  One using an RSA key, and the other using whatever key is defined by PRIVATE_KEY_ALG. You can then have a web server which uses both an RSA and Elliptic curve certificate. 
 
+### FTP_ARGS
+Options to add to the FTP command, e.g.
+`    FTP_ARGS="-p"` 
+will call `ftp` with `-p` (passive mode), i.e. `ftp -p <user@host>`
+
+### FTP_OPTIONS
+Options to add to the ftp script, e.g.
+`    FTP_OPTIONS=passive`
+will add `passive` to the list of commands in the ftp script
+
 ### GETSSL_IGNORE_CP_PRESERVE="false"
 If set to true, then permissions are not preserved whilst copying files with cp.   It is not recommended to set this to true for security, however some file systems do not support preserving permissions. 
 
