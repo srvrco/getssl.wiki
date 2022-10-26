@@ -118,6 +118,11 @@ Options to add to the ftp script, e.g.
 `    FTP_OPTIONS=passive`
 will add `passive` to the list of commands in the ftp script
 
+### FTP_PORT
+Options to specify the port for use in ftp, sftp, ftps and ftpes, e.g.
+`    FTP_PORT=99`
+will use port 99 for all variants of ftp
+
 ### GETSSL_IGNORE_CP_PRESERVE="false"
 If set to true, then permissions are not preserved whilst copying files with cp.   It is not recommended to set this to true for security, however some file systems do not support preserving permissions. 
 
