@@ -30,8 +30,14 @@ sftp requires sshpass and can be used for copying certificates and keys.
 
 If the tokens need to be copied to more than one location, then separate each location with a semi-colon. 
 
+### ACME_RESPONSE_PENDING_WAIT=5
+The number of seconds to wait between polling the ACME server when the response status is `pending`, `processing`, or `ready` (e.g. while waiting for the CA to finalize a certificate). If your CA is slow to issue, increasing this value reduces unnecessary polling. Default=5
+
 ### AGREEMENT="https://letsencrypt.org/documents/LE-SA-v1.0.1-July-27-2015.pdf"
-The agreement that has to be signed with the CA.  If not defined, then the current agreement will be used. 
+The agreement that has to be signed with the CA.  If not defined, then the current agreement will be used.
+
+### ARI_ENABLE="true"
+When set to "true", getssl will query the CA's ACME Renewal Information (ARI) endpoint (if supported) before renewing a certificate. ARI provides a suggested renewal window, and getssl will only trigger a renewal once the current time falls within that window. This helps avoid unnecessary renewals and works with the `replaces` field in the ACME order so the CA knows the new certificate replaces an existing one. If the certificate has already expired, the ARI check is skipped and the certificate is renewed immediately. The CA directory must advertise ARI support (via a `renewInfo` resource) for this feature to work; if it does not, the setting is effectively ignored.
 
 ### AUTH_DNS_SERVER=""
 The authoritative DNS server for the domain, for use where you want to force it to a specific value rather than for nslookup try to determine the authoritative nameserver for the domain.  If more than one, specify them as a space limited list.
@@ -42,8 +48,14 @@ The "certification authority" where you are getting the certificates from.  The 
 ### CA_CERT_LOCATION="/etc/ssl/chain.crt"
 If blank, then no file is copied, the original will be stored in ~/.getssl/example.com/chain.crt by default (where example.com is the main domain for this certificate)
 
+### CHALLENGE_CHECK_TYPE="http"
+The protocol used to check whether the challenge token is reachable on your web server. Default is `"http"`. Since ACME only allows challenge delivery on port 80, this is normally fine. However, if your site redirects all HTTP traffic to HTTPS, set this to `"https"` so the internal verification follows the redirect and confirms the token is served correctly.
+
 ### CHECK_ALL_AUTH_DNS="false"
 By default the script checks one authoritative DNS server, and assumes that all are in sync.   If you want it to check all the DNS servers ( for the DNS challenge, to check the tokens are correct at every server ) then set the value to "true". 
+
+### CHECK_PUBLIC_DNS_SERVER="true"
+Used together with `VALIDATE_VIA_DNS="true"`. When set to `"true"`, getssl also queries the public DNS server (as defined by `PUBLIC_DNS_SERVER`) in addition to the authoritative DNS servers when checking that the DNS challenge token has been set. Set to `"false"` to only check the authoritative servers.
 
 ### CHECK_REMOTE="true"
 If set to "true" then the remote server will be checked for correct installation of the certificate as defined by the SERVER_TYPE
@@ -71,6 +83,12 @@ The time period to wait, after the internal checks of DNS server have returned t
 
 ### DNS_WAIT=10
 The time period in seconds the systems waits before rechecking the DNS token.   Default=10
+
+### DNS_WAIT_COUNT=100
+The maximum number of times to re-check the DNS for the correct challenge token before giving up. Combined with `DNS_WAIT`, this defines the longest total wait for DNS propagation before getssl errors out. For example, with `DNS_WAIT=5` and `DNS_WAIT_COUNT=100`, the maximum wait is 500 seconds. Default=100
+
+### DNS_WAIT_RETRY_ADD="false"
+If set to `"true"` and `VALIDATE_VIA_DNS="true"`, then every 10 failed DNS propagation checks, getssl will re-run `DNS_DEL_COMMAND` followed by `DNS_ADD_COMMAND`. This can be useful with some dynamic DNS providers if the original add command failed silently.
 
 ### Domain Certificate Locations
 Whilst all the certificates will be stored in a folder ( of the main domain name) within the working directory, copies will be placed in the location that they are required by apache / nginx etc. these can be listed as local or remote (ssh:servername:) locations
@@ -123,6 +141,12 @@ Options to specify the port for use in ftp, sftp, ftps and ftpes, e.g.
 `    FTP_PORT=99`
 will use port 99 for all variants of ftp
 
+### FTPS_OPTIONS=""
+Options passed to `curl` when uploading challenge tokens or certificates via FTPS (implicit TLS on port 990) or FTPES (explicit TLS on port 21). For example `FTPS_OPTIONS="--insecure"` is useful when the FTP server uses a self-signed certificate.
+
+### FULL_CHAIN_INCLUDE_ROOT="false"
+When set to `"true"`, the full chain file (written to `DOMAIN_PEM_LOCATION` or similar) will include the root CA certificate in addition to the intermediate certificate(s). This is sometimes required by software such as Java keystores or Nutanix Prism, which expect the full trust chain to be present.
+
 ### GETSSL_IGNORE_CP_PRESERVE="false"
 If set to true, then permissions are not preserved whilst copying files with cp.   It is not recommended to set this to true for security, however some file systems do not support preserving permissions. 
 
@@ -135,11 +159,17 @@ If set to true, then the name of the "main domain" which would normally be the d
 ### OCSP_MUST_STAPLE="false"
 Setting this to "true" will add the flag to the CSR / certificate to set a flag which instructs the browser that the certificate must be served with a valid OCSP response or the browser should hard fail on the connection
 
+### PREFERRED_CHAIN=""
+When the CA offers multiple certificate chains (e.g. a short-lived vs. long-lived root), `PREFERRED_CHAIN` selects which root certificate you want. The value is matched as a substring of the issuer's common name. For staging, typical values are `\(STAGING\) Pretend Pear X1` or `\(STAGING\) Doctored Durian Root CA X3`. For production, use `ISRG Root X1` or `ISRG Root X2`. Leave blank (default) to use the CA's default chain. Note: because this is a substring match, shorter values like `X1` work but may be ambiguous.
+
 ### PREVENT_NON_INTERACTIVE_RENEWAL="false"
-If you have a certificate that should only be renewed interactively, then set PREVENT_NON_INTERACTIVE_RENEWAL="true".  I.e. you have a domain which you don't want to leave the server keys active, or isn't always online, or requires some manual intervention.   This enables the certificate to only be checked when run via cron ( say with the -a option ) but can then be run interactively with the same -a option and it will be renewed. 
+If you have a certificate that should only be renewed interactively, then set PREVENT_NON_INTERACTIVE_RENEWAL="true".  I.e. you have a domain which you don't want to leave the server keys active, or isn't always online, or requires some manual intervention.   This enables the certificate to only be checked when run via cron ( say with the -a option ) but can then be run interactively with the same -a option and it will be renewed.
 
 ### PRIVATE_KEY_ALG="rsa"
-The algorithm used for the domain key.  "rsa", "prime256v1", "secp384r1"  and "secp521r1" are supported by GetSSL. 
+The algorithm used for the domain key.  "rsa", "prime256v1", "secp384r1"  and "secp521r1" are supported by GetSSL.
+
+### PROFILE=""
+Allows selection of a named certificate profile offered by the CA, if the CA advertises profile support in its ACME directory metadata. When set to the name of a supported profile, the profile value is included in the ACME `newOrder` request. Different profiles may produce certificates with different characteristics (e.g. short-lived vs longer-lived). If the CA does not advertise profile support, the value is ignored and cleared. Leave blank (the default) to let the CA use its default profile.
 
 ### PUBLIC_DNS_SERVER=""
 The DNS server to be used, if you want anything other than the computers default DNS server to be used.   If your default DNS server is internal to the network, and you need to force usage of an external DNS server ( such as 8.8.8.8) then it can be specified here. 
