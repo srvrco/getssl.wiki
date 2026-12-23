@@ -38,25 +38,28 @@ If you use puppet, there is a [GetSSL Puppet module](https://github.com/dthielki
 GetSSL was written in standard bash ( so it can be run on a server,  a desktop computer, or even a virtualbox) and add the checks, and certificates to a remote server ( providing you have a ssh with key, sftp or ftp access to the remote server).
 
 ```
-getssl ver. 2.02
+getssl ver. 2.53
 Obtain SSL certificates from the letsencrypt.org ACME server
 
-Usage: getssl [-h|--help] [-d|--debug] [-c|--create] [-f|--force] [-a|--all] [-q|--quiet] [-Q|--mute] [-u|--upgrade] [-k|--keep #] [-U|--nocheck] [-r|--revoke cert key] [-w working_dir] domain
+Usage: getssl [-h|--help] [-d|--debug] [-c|--create] [-f|--force] [-a|--all] [-q|--quiet] [-Q|--mute] [-u|--upgrade] [-X|--experimental tag] [-U|--nocheck] [-r|--revoke cert key] [-w working_dir] [--preferred-chain chain] [--account-id] domain
 
 Options:
   -a, --all          Check all certificates
-  -d, --debug        Outputs debug information
+  -d, --debug        Output debug information
   -c, --create       Create default config files
   -f, --force        Force renewal of cert (overrides expiry checks)
   -h, --help         Display this help message and exit
+  -i, --install      Install certificates and reload service
   -q, --quiet        Quiet mode (only outputs on error, success of new cert, or getssl was upgraded)
-  -Q, --mute         Like -q, but mutes notification about successful upgrade
+  -Q, --mute         Like -q, but also mute notification about successful upgrade
   -r, --revoke   "cert" "key" [CA_server] Revoke a certificate (the cert and key are required)
-  -u, --upgrade      Upgrade getssl if a more recent version is available
-  -k, --keep     "#" Maximum amount of old getssl versions to keep when upgrading
+  -u, --upgrade      Upgrade getssl if a more recent version is available - can be used with or without domain(s)
+  -X, --experimental tag  Upgrade to experimental releases, specified by tag (e.g. v9.43)
   -U, --nocheck      Do not check if a more recent version is available
+  -v, --version      Display current version of getssl
   -w working_dir "Working directory"
   --preferred-chain "chain"   Use an alternate chain for the certificate
+  --account-id       Display account id and exit
 ```
 
 ## Getting started
@@ -101,7 +104,7 @@ reloading SSL services
 **This will (by default) use the staging server, so should give you a certificate that isn't trusted ( Fake Let's Encrypt).**
 Change the server in your config file to get a fully valid certificate.
 
-**Note:**   Verification is done via port 80(http), port 443(https) or dns.  The certificate can be used ( and checked with getssl) on alternate ports.
+**Note:** ACME HTTP-01 validation uses port 80. GetSSL's internal token check can follow an HTTP redirect to HTTPS on port 443; DNS-01 validation uses DNS. The certificate can be used (and checked with getssl) on alternate ports.
 
 ## Automating updates
 
@@ -134,20 +137,23 @@ Within the **working directory** is a config file, getssl.cfg which is a simple 
 ```
 # Uncomment and modify any variables you need
 # The staging server is best for testing (hence set as default)
-CA="https://acme-staging.api.letsencrypt.org"
+CA="https://acme-staging-v02.api.letsencrypt.org"
 # This server issues full certificates, however has rate limits
-#CA="https://acme-v01.api.letsencrypt.org"
+#CA="https://acme-v02.api.letsencrypt.org"
 
-AGREEMENT="https://letsencrypt.org/documents/LE-SA-v1.0.1-July-27-2015.pdf"
+# The agreement that must be signed with the CA; if not defined, the current agreement will be used
+#AGREEMENT="$AGREEMENT"
 
 # Set an email address associated with your account - generally set at account level rather than domain.
 ACCOUNT_EMAIL="me@example.com"
 ACCOUNT_KEY_LENGTH=4096
 ACCOUNT_KEY="/home/user/.getssl/account.key"
-PRIVATE_KEY_ALG="rsa"
+PRIVATE_KEY_ALG="secp384r1"
 
-# The time period within which you want to allow renewal of a certificate - this prevents hitting some of the rate limits.
-RENEW_ALLOW="30"
+# The time period within which you want to allow renewal of a certificate.
+# Leave blank (the default) to renew once a third of the certificate lifetime remains.
+# A value longer than the certificate lifetime is ignored.
+#RENEW_ALLOW=""
 
 # openssl config file.  The default should work in most cases.
 SSLCONF="/usr/lib/ssl/openssl.cnf"
@@ -161,13 +167,11 @@ then, within the **working directory** there will be a folder for each certifica
 # see https://github.com/srvrco/getssl/wiki/Example-config-files for example configs
 #
 # The staging server is best for testing
-#CA="https://acme-staging.api.letsencrypt.org"
+#CA="https://acme-staging-v02.api.letsencrypt.org"
 # This server issues full certificates, however has rate limits
-#CA="https://acme-v01.api.letsencrypt.org"
+#CA="https://acme-v02.api.letsencrypt.org"
 
-#AGREEMENT="https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
-
-PRIVATE_KEY_ALG="rsa"
+PRIVATE_KEY_ALG="secp384r1"
 
 # Additional domains - this could be multiple domains / subdomains in a comma separated list
 SANS="www.example.org"
@@ -199,7 +203,7 @@ DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key"
 RELOAD_CMD="service apache2 reload"
 
 # Define the server type. This can be https, ftp, ftpi, imap, imaps, pop3, pop3s, smtp,
-# smtps_deprecated, smtps, smtp_submission, xmpp, xmpps, ldaps or a port number which
+# smtps_deprecated, smtps, smtp_submission, xmpp, xmpps, ldaps, postgres or a port number which
 # will be checked for certificate expiry and also will be checked after
 # an update to confirm correct certificate is running (if CHECK_REMOTE) is set to true
 #SERVER_TYPE="https"
@@ -225,9 +229,9 @@ A typical config file for example.com and www.example.com on the same server wou
 ```
 # uncomment and modify any variables you need
 # The staging server is best for testing
-CA="https://acme-staging.api.letsencrypt.org"
+CA="https://acme-staging-v02.api.letsencrypt.org"
 # This server issues full certificates, however has rate limits
-#CA="https://acme-v01.api.letsencrypt.org"
+#CA="https://acme-v02.api.letsencrypt.org"
 
 # additional domains - this could be multiple domains / subdomains in a comma separated list
 SANS="www.example.com"
@@ -266,6 +270,7 @@ these are available in getssl to check if the certificate is installed correctly
 | xmpp             | 5222 | StartTLS     |
 | xmpps            | 5269 |              |
 | ldaps            | 636  |              |
+| postgres         | 5432 | StartTLS     |
 | port number      |      |              |
 
 
@@ -275,11 +280,11 @@ In general revoking a certificate is not required.
 
 usage: getssl -r path/to/cert path/to/key [CA_server]
 
-You need to specify both the certificate you want to revoke, and the account or private domain key which was used to sign / obtain the original certificate.  The CA_server is an optional parameter and defaults to Let's Encrypt ( "https://acme-v01.api.letsencrypt.org" ) as that is currently the only Certificate Authority using the ACME protocol.
+You need to specify both the certificate you want to revoke and the account or private domain key used to obtain the original certificate. The `CA_server` parameter is optional and defaults to Let's Encrypt (`https://acme-v02.api.letsencrypt.org`). Specify the appropriate CA server when revoking a certificate issued by a different CA.
 
 
 ##Elliptic curve keys
-You can use Elliptic curve keys for both the account key and the domain key (different of course, don't use the same key for both). prime256v1 (NIST P-256) and secp384r1 (NIST P-384) are both fully supported.  secp521r1 (NIST P-521) is included in the code, but not currently supported by Let's Encrypt).
+You can use elliptic curve keys for both the account key and the domain key (but do not use the same key for both). `secp384r1` (NIST P-384) is the default domain-key algorithm. `prime256v1` (NIST P-256) remains supported, but domain keys configured for P-256 are automatically upgraded to P-384 unless `UPGRADE_PRIME256V1="false"`. `secp521r1` (NIST P-521) is included in the code, but is not currently supported by Let's Encrypt.
 
 
 ## Issues / problems / help

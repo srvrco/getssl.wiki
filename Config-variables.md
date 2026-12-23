@@ -1,6 +1,6 @@
 # getssl config
 
-All the variables can be set at both the "account" level and the "domain" level. Anything set at the domain level will overwrite account level settings. In this way the top level is essentially your defaults, which you can modify for any particular domain. 
+Unless otherwise noted, all the variables can be set at both the "account" level and the "domain" level. Anything set at the domain level will overwrite account level settings. In this way the top level is essentially your defaults, which you can modify for any particular domain.
 
 ### ACCOUNT_EMAIL="me@example.com" (default="")
 Account email, if you need to be contacted by the CA ( for example as a reminder of certificate expiry ) 
@@ -73,7 +73,7 @@ By default, once a domain has been authorised then, for your private account key
 Defines the default CA server that is used for revoking certificates, if you don't specify the CA on the command line. 
 
 ### DNS_ADD_COMMAND=""
-The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
+The script or command used to add a DNS challenge (it will be passed the domain name and the challenge text as two arguments)
 
 ### DNS_CHECK_FUNC=""
 Optional override for the automatic DNS utility selection. Set this to `dig`, `drill`, `host`, or `nslookup`; the selected utility must be installed. If empty, getssl selects an available utility.
@@ -82,7 +82,7 @@ Optional override for the automatic DNS utility selection. Set this to `dig`, `d
 Additional command-line options used for DNS lookups, for example to specify a TSIG key or bind to a local IP address. These options are used with `DNS_CHECK_FUNC` and the other DNS lookup commands. Default is empty.
 
 ### DNS_DEL_COMMAND=""
-The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
+The script or command used to remove a DNS challenge (it will be passed the domain name and the challenge text as two arguments)
 
 ### DNS_EXTRA_WAIT=60
 The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=60
@@ -232,6 +232,7 @@ The server type that GetSSL will check to determine if the certificate is instal
 | xmpp             | 5222 | StartTLS     |
 | xmpps            | 5269 |              |
 | ldaps            | 636  |              |
+| postgres         | 5432 | StartTLS     |
 | port number      |      |              |
 
 If you define it as a port number, you can also define REMOTE_EXTRA

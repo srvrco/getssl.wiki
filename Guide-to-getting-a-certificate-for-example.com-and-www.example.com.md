@@ -48,12 +48,12 @@ USE_SINGLE_ACL="true" # use the same location for the example.com www.example.co
 ACL=('/var/www/html/.well-known/acme-challenge')
 ```
 
-If you are running `getssl` on a different machine, and need to copy the challenge token to the correct place, you can use `ssh`, `sftp`, `ftp`, `davs` or `ftpes`, so you need to add something *like* the following to `getssl.cfg`: 
+If you are running `getssl` on a different machine, and need to copy the challenge token to the correct place, you can use `ssh`, `sftp`, `ftp`, `ftps`, `ftpes` or `davs`, so you need to add something *like* the following to `getssl.cfg`:
 
 ```
 ACL=(
-'ssh:user1:pass1@example.com:/var/www/${DOMAIN}/web/.well-known/acme-challenge'
-'ssh:user2:pass2@www.example.com:/var/www/${DOMAIN}/web/.well-known/acme-challenge'
+'ssh:user1@example.com:/var/www/${DOMAIN}/web/.well-known/acme-challenge'
+'ssh:user2@www.example.com:/var/www/${DOMAIN}/web/.well-known/acme-challenge'
 )
 ```
 
@@ -74,29 +74,15 @@ DNS_DEL_COMMAND=/home/root/getssl/dns_scripts/dns_del_cpanel
 
 You can create an API token from cpanel in the _Security_ -> _Manage API Tokens_ section.
 
-### Scripts exist for the following hosting providers
+### DNS scripts
 
-_Each script needs a different configuration variable to specify the credentials - check the scripts for details_
+Many hosting providers are supported. See the [`dns_scripts` directory](https://github.com/srvrco/getssl/tree/master/dns_scripts) for current add/delete scripts and provider-specific README files. Each script needs different credentials; check the script comments or README for details.
 
-* clouddns
-* cloudflare
-* cpanel
-* dnspod
-* duckdns
-* dynu
-* godaddy
-* joker
-* lexicon
-* linode
-* nsupdate
-* ovh
-* pdns-mysql
-
-Or you can specify `getssl/dns_scripts/dns_add_manual` and the `getssl` script will pause while you manually update the DNS record.  This isn't recommended as the certificates are only valid for 90 days so this will need to be done frequently.
+Or you can specify `getssl/dns_scripts/dns_add_manual` and the `getssl` script will pause while you manually update the DNS record. This isn't recommended because certificates expire and manual intervention is needed for every issuance and renewal; automated DNS updates are preferable. Certificate lifetime depends on the CA and certificate profile.
 
 ## 4. Tell `getssl` where to put the ssl certificate
 
-The certificate will be created in `.getssl/example.com/example.com.crt` and the private key will be placed in `getssl/example.com/example.com.key`
+The certificate will be created in `~/.getssl/example.com/example.com.crt` and the private key will be placed in `~/.getssl/example.com/example.com.key`
 
 If you want `getssl` to copy the certificates to the correct place on your webserver then you need to specify the `DOMAIN_CERT_LOCATION` and `DOMAIN_KEY_LOCATION` variables in `getssl.cfg`.
 
@@ -113,11 +99,11 @@ DOMAIN_KEY_LOCATION="/etc/nginx/pki/private/server.key"
 
 ### If you are running `getssl` on a different machine
 
-In this case you can use `ssh`, `sftp`, `ftp`, `davs` or `ftpes` to copy the file, e.g. 
+In this case you can use `ssh`, `sftp`, `ftp`, `ftps`, `ftpes` or `davs` to copy the file, e.g.
 
 ```
 DOMAIN_CERT_LOCATION="ssh:example.com:/etc/ssl/domain.crt;ssh:www.example.com:/etc/ssl/domain.crt"
-DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key;ssh:www.example.com:/etc/ssl/domain.crt"
+DOMAIN_KEY_LOCATION="ssh:server5:/etc/ssl/domain.key;ssh:www.example.com:/etc/ssl/domain.key"
 ```
 
 ## 5. Optionally tell the web server to load the new certificates

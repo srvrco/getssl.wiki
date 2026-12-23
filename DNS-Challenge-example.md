@@ -2,9 +2,9 @@ As an example of using the DNS challenge, in the getssl config file for the doma
 
 ```
 # The staging server is best for testing
-CA="https://acme-staging.api.letsencrypt.org"
+CA="https://acme-staging-v02.api.letsencrypt.org"
 # This server issues full certificates, however has rate limits
-#CA="https://acme-v01.api.letsencrypt.org"
+#CA="https://acme-v02.api.letsencrypt.org"
 
 # additional domains - this could be multiple domains / subdomains in a comma separated list
 SANS=www.example.com
@@ -82,4 +82,4 @@ done
 ```
 
 
-There is a script ( written in python - [lexicon](https://github.com/AnalogJ/lexicon) ) which provides a generic way to add DNS records to DNS providers who have API's. There are 10 providers supported right now, and more planned.
+There is also [lexicon](https://github.com/AnalogJ/lexicon), a Python tool that provides a generic way to add DNS records to supported providers. See the lexicon documentation for the current provider list.
