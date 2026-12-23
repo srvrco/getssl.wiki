@@ -69,20 +69,26 @@ Most of the CSR_SUBJECT will be stripped out by Let's Encrypt ( as it will only 
 ### DEACTIVATE_AUTH="false"
 By default, once a domain has been authorised then, for your private account key, ACME remembers this for a period of time so that you don't need to authorise again to obtain a new certificate.  If you wish to remove this authorisation then set to the value to true, and you will need to re-authorise next time you need a certificate for this domain. 
 
-### DEFAULT_REVOKE_CA="https://acme-v01.api.letsencrypt.org"
+### DEFAULT_REVOKE_CA="https://acme-v02.api.letsencrypt.org"
 Defines the default CA server that is used for revoking certificates, if you don't specify the CA on the command line. 
 
 ### DNS_ADD_COMMAND=""
 The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
+### DNS_CHECK_FUNC=""
+Optional override for the automatic DNS utility selection. Set this to `dig`, `drill`, `host`, or `nslookup`; the selected utility must be installed. If empty, getssl selects an available utility.
+
+### DNS_CHECK_OPTIONS=""
+Additional command-line options used for DNS lookups, for example to specify a TSIG key or bind to a local IP address. These options are used with `DNS_CHECK_FUNC` and the other DNS lookup commands. Default is empty.
+
 ### DNS_DEL_COMMAND=""
 The script of command used to remove a DNS challenge ( it will be passed the domain name and the challenge text as two arguments) 
 
-### DNS_EXTRA_WAIT=0
-The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=0
+### DNS_EXTRA_WAIT=60
+The time period to wait, after the internal checks of DNS server have returned the correct value, before asking the ACME server to verify the tokens are correct.   Default=60
 
-### DNS_WAIT=10
-The time period in seconds the systems waits before rechecking the DNS token.   Default=10
+### DNS_WAIT=5
+The time period in seconds the systems waits before rechecking the DNS token.   Default=5
 
 ### DNS_WAIT_COUNT=100
 The maximum number of times to re-check the DNS for the correct challenge token before giving up. Combined with `DNS_WAIT`, this defines the longest total wait for DNS propagation before getssl errors out. For example, with `DNS_WAIT=5` and `DNS_WAIT_COUNT=100`, the maximum wait is 500 seconds. Default=100
@@ -150,6 +156,9 @@ When set to `"true"`, the full chain file (written to `DOMAIN_PEM_LOCATION` or s
 ### GETSSL_IGNORE_CP_PRESERVE="false"
 If set to true, then permissions are not preserved whilst copying files with cp.   It is not recommended to set this to true for security, however some file systems do not support preserving permissions. 
 
+### GETSSL_LOG_TO_SYSLOG="false"
+Set to `"true"` to redirect getssl output to syslog using `logger`, which must be installed. This setting is read from the environment or the account-level `getssl.cfg` before the per-domain configuration is loaded. Default is `"false"`.
+
 ### HTTP_TOKEN_CHECK_WAIT=0
 If a period of time is needed between uploading the token, and checking that it is correctly deployed then a wait time ( in seconds) can be defined. 
 
@@ -165,8 +174,8 @@ When the CA offers multiple certificate chains (e.g. a short-lived vs. long-live
 ### PREVENT_NON_INTERACTIVE_RENEWAL="false"
 If you have a certificate that should only be renewed interactively, then set PREVENT_NON_INTERACTIVE_RENEWAL="true".  I.e. you have a domain which you don't want to leave the server keys active, or isn't always online, or requires some manual intervention.   This enables the certificate to only be checked when run via cron ( say with the -a option ) but can then be run interactively with the same -a option and it will be renewed.
 
-### PRIVATE_KEY_ALG="rsa"
-The algorithm used for the domain key.  "rsa", "prime256v1", "secp384r1"  and "secp521r1" are supported by GetSSL.
+### PRIVATE_KEY_ALG="secp384r1"
+The algorithm used for the domain key. "rsa", "prime256v1", "secp384r1" and "secp521r1" are supported by GetSSL. The default is "secp384r1". When `UPGRADE_PRIME256V1` is `"true"` (the default), setting this to "prime256v1" upgrades the domain key to "secp384r1".
 
 ### PROFILE=""
 Allows selection of a named certificate profile offered by the CA, if the CA advertises profile support in its ACME directory metadata. When set to the name of a supported profile, the profile value is included in the ACME `newOrder` request. Different profiles may produce certificates with different characteristics (e.g. short-lived vs longer-lived). If the CA does not advertise profile support, the value is ignored and cleared. Leave blank (the default) to let the CA use its default profile.
@@ -180,8 +189,8 @@ The command required to reload or restart services once a certificate has been i
 ### REMOTE_EXTRA=""
 Used when defining your own SERVER_TYPE for CHECK_REMOTE
 
-### RENEW_ALLOW="30"
-The number of days left on a certificate before the script will allow you to renew. Keeping this at something likes 30 days helps prevent you asking for certificates repeatedly ( due to an error somewhere) and hitting rate limits.   30 days also gives plenty of time to still renew if there are any issues.
+### RENEW_ALLOW=""
+The number of days before expiry within which renewal is allowed. Leave blank (the default) to allow renewal once one third of the certificate lifetime remains: 30 days for a 90-day certificate, 15 days for a 45-day certificate, or 2 days for a 6-day certificate. A value longer than the certificate lifetime is ignored. If the lifetime cannot be determined, getssl uses 30 days. When `ARI_ENABLE` is `"true"` and the CA provides a usable ARI renewal window, that window takes precedence and `RENEW_ALLOW` has no effect.
 
 ### REUSE_PRIVATE_KEY="true"
 By default private keys are kept, this can make it easier for those using Key pinning security measures.    You can set REUSE_PRIVATE_KEY="false" to renew the key for every certificate if you prefer though. 
@@ -241,6 +250,9 @@ used by openssl when generating keys etc.   The default should generally be fine
 
 ### TOKEN_USER_ID=""
 When adding a token to your webroot/.well-known/acme-challenge and your web-server requires that to be a specific user ( different to the user running getssl) then it can be specified here. if you require a specific user and group then just specify them both in the same command, separated by a period ( TOKEN_USER_ID="user.group" )
+
+### UPGRADE_PRIME256V1="true"
+When set to `"true"` (the default), a domain key configured with `PRIVATE_KEY_ALG="prime256v1"` is upgraded to `"secp384r1"`. Set this to `"false"` to retain P-256 domain keys. This does not change `ACCOUNT_KEY_TYPE`.
 
 ### USE_SINGLE_ACL="false"
 If USE_SINGLE_ACL is set to true (the default is false), then only the first ACL is used for all domains
